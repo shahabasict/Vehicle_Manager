@@ -8,6 +8,7 @@ import com.vehiclemanager.data.firestore.LOGS
 import com.vehiclemanager.data.firestore.VEHICLES
 import com.vehiclemanager.data.firestore.asFlow
 import com.vehiclemanager.data.firestore.awaitWrite
+import com.vehiclemanager.data.firestore.settleCachedEmpty
 import com.vehiclemanager.data.mapper.ComplianceMapper
 import com.vehiclemanager.data.mapper.LogMapper
 import com.vehiclemanager.domain.model.AppUser
@@ -30,7 +31,7 @@ import javax.inject.Singleton
 class FirestoreComplianceRepository @Inject constructor(private val db: FirebaseFirestore) : ComplianceRepository {
     private fun col(vehicleId: String) = db.collection(VEHICLES).document(vehicleId).collection(COMPLIANCE)
 
-    override fun observeRecords(vehicleId: String): Flow<List<ComplianceRecord>> = col(vehicleId).asFlow()
+    override fun observeRecords(vehicleId: String): Flow<List<ComplianceRecord>> = col(vehicleId).asFlow().settleCachedEmpty()
         .map { snap ->
             snap.documents
                 .mapNotNull { doc -> doc.data?.let { ComplianceMapper.fromMap(doc.id, vehicleId, it, doc.metadata.hasPendingWrites()) } }
@@ -56,7 +57,7 @@ class FirestoreLogRepository @Inject constructor(private val db: FirebaseFiresto
 
     override fun observeLogs(vehicleId: String): Flow<List<LogEntry>> = col(vehicleId)
         .orderBy("performedAt", Query.Direction.DESCENDING)
-        .asFlow()
+        .asFlow().settleCachedEmpty()
         .map { snap ->
             snap.documents.mapNotNull { doc -> doc.data?.let { LogMapper.fromMap(doc.id, vehicleId, it, doc.metadata.hasPendingWrites()) } }
         }

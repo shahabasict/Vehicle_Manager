@@ -11,6 +11,8 @@ import com.vehiclemanager.data.firestore.VEHICLES
 import com.vehiclemanager.data.firestore.asFlow
 import com.vehiclemanager.data.firestore.awaitOnline
 import com.vehiclemanager.data.firestore.awaitWrite
+import com.vehiclemanager.data.firestore.settleCachedEmpty
+import com.vehiclemanager.data.firestore.settleCachedMissing
 import com.vehiclemanager.data.mapper.VehicleMapper
 import com.vehiclemanager.domain.model.AppUser
 import com.vehiclemanager.domain.model.DomainException
@@ -45,7 +47,7 @@ class FirestoreVehicleRepository @Inject constructor(
         .distinctUntilChanged()
         .flatMapLatest { uid ->
             if (uid == null) flowOf(emptyList())
-            else vehicles.whereArrayContains("memberIds", uid).asFlow().map { snap ->
+            else vehicles.whereArrayContains("memberIds", uid).asFlow().settleCachedEmpty().map { snap ->
                 snap.documents
                     .mapNotNull { doc -> doc.data?.let { VehicleMapper.fromMap(doc.id, it, doc.metadata.hasPendingWrites()) } }
                     .sortedBy { it.name.lowercase() }
@@ -53,7 +55,7 @@ class FirestoreVehicleRepository @Inject constructor(
         }
         .distinctUntilChanged()
 
-    override fun observeVehicle(vehicleId: String): Flow<Vehicle?> = vehicles.document(vehicleId).asFlow()
+    override fun observeVehicle(vehicleId: String): Flow<Vehicle?> = vehicles.document(vehicleId).asFlow().settleCachedMissing()
         .map { doc -> doc.data?.let { VehicleMapper.fromMap(doc.id, it, doc.metadata.hasPendingWrites()) } }
         .catch { e -> if (e is DomainException.PermissionDenied || e is DomainException.NotFound) emit(null) else throw e }
         .distinctUntilChanged()
