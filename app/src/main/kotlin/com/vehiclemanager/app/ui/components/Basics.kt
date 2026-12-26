@@ -30,7 +30,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -54,12 +53,12 @@ fun VmTopBar(
         title = {
             Text(
                 title, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                modifier = if (titleTag != null) Modifier.testTag(titleTag) else Modifier,
+                modifier = if (titleTag != null) Modifier.vmTag(titleTag) else Modifier,
             )
         },
         navigationIcon = {
             if (onBack != null) {
-                IconButton(onClick = onBack, modifier = Modifier.testTag(TestTags.BACK)) {
+                IconButton(onClick = onBack, modifier = Modifier.vmTag(TestTags.BACK)) {
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                 }
             }
@@ -127,7 +126,7 @@ fun PendingSyncIcon(modifier: Modifier = Modifier) {
         Icons.Outlined.CloudUpload,
         contentDescription = "Waiting to sync",
         tint = VmTheme.colors.pending,
-        modifier = modifier.size(16.dp).testTag(TestTags.PENDING_SYNC),
+        modifier = modifier.size(16.dp).vmTag(TestTags.PENDING_SYNC),
     )
 }
 
@@ -160,7 +159,7 @@ fun OfflineBanner(modifier: Modifier = Modifier) {
                 .fillMaxWidth()
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                 .padding(horizontal = 16.dp, vertical = 8.dp)
-                .testTag(TestTags.OFFLINE_BANNER),
+                .vmTag(TestTags.OFFLINE_BANNER),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {

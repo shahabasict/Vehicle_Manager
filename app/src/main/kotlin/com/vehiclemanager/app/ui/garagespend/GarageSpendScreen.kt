@@ -1,5 +1,6 @@
 package com.vehiclemanager.app.ui.garagespend
 
+import com.vehiclemanager.app.ui.components.vmTag
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,7 +14,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -79,7 +79,7 @@ fun GarageSpendRoute(onBack: () -> Unit, onOpenVehicle: (String) -> Unit, vm: Ga
                 "${s.entryCount} entries across ${s.byVehicle.size} vehicles", TestTags.GS_TOTAL,
             )
             SectionHeader("By vehicle")
-            VmCard(Modifier.testTag(TestTags.GS_BY_VEHICLE)) {
+            VmCard(Modifier.vmTag(TestTags.GS_BY_VEHICLE)) {
                 if (s.byVehicle.isEmpty()) Text("No vehicles yet", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 val max = s.byVehicle.maxOfOrNull { it.totalPaise }?.takeIf { it > 0 } ?: 1L
                 s.byVehicle.forEach { v ->

@@ -62,10 +62,17 @@ abstract class EmulatorTestBase {
 
     suspend fun signIn(key: String) = emulatorAuth.signInTestUser(key)
 
+    /** The emulator can answer 499 while the previous test's listeners are still closing, so retry briefly. */
     private fun delete(url: String) {
-        val conn = URL(url).openConnection() as HttpURLConnection
-        conn.requestMethod = "DELETE"
-        assertEquals("DELETE $url", 200, conn.responseCode)
-        conn.disconnect()
+        var code = 0
+        repeat(5) { attempt ->
+            val conn = URL(url).openConnection() as HttpURLConnection
+            conn.requestMethod = "DELETE"
+            code = conn.responseCode
+            conn.disconnect()
+            if (code == 200) return
+            Thread.sleep(500L * (attempt + 1))
+        }
+        assertEquals("DELETE $url", 200, code)
     }
 }

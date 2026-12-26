@@ -6,7 +6,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import com.vehiclemanager.app.ui.TestTags
 
 @Composable
@@ -23,12 +22,12 @@ fun ConfirmDialog(
         title = { Text(title) },
         text = { Text(message, color = MaterialTheme.colorScheme.onSurfaceVariant) },
         confirmButton = {
-            TextButton(onClick = { onDismiss(); onConfirm() }, modifier = Modifier.testTag(TestTags.CONFIRM_OK)) {
+            TextButton(onClick = { onDismiss(); onConfirm() }, modifier = Modifier.vmTag(TestTags.CONFIRM_OK)) {
                 Text(confirmLabel, color = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.testTag(TestTags.CONFIRM_CANCEL)) { Text("Cancel") }
+            TextButton(onClick = onDismiss, modifier = Modifier.vmTag(TestTags.CONFIRM_CANCEL)) { Text("Cancel") }
         },
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
     )

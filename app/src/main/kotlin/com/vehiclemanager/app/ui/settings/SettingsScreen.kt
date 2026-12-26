@@ -1,5 +1,6 @@
 package com.vehiclemanager.app.ui.settings
 
+import com.vehiclemanager.app.ui.components.vmTag
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -34,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -101,7 +101,7 @@ fun SettingsScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).navigationBarsPadding(),
         ) {
             SectionHeader("Account", Modifier.padding(top = 0.dp))
-            VmCard(Modifier.testTag(TestTags.SETTINGS_ACCOUNT)) {
+            VmCard(Modifier.vmTag(TestTags.SETTINGS_ACCOUNT)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     InitialsAvatar(state.user?.displayName ?: "?", size = 40.dp)
                     Column {
@@ -127,12 +127,12 @@ fun SettingsScreen(
                     Switch(
                         checked = state.remindersEnabled && notificationsAllowed,
                         onCheckedChange = onReminders,
-                        modifier = Modifier.testTag(TestTags.SETTINGS_REMINDERS),
+                        modifier = Modifier.vmTag(TestTags.SETTINGS_REMINDERS),
                     )
                 }
                 if (!notificationsAllowed) {
                     Spacer(Modifier.height(8.dp))
-                    Row(Modifier.testTag(TestTags.SETTINGS_NOTIF_BLOCKED), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.vmTag(TestTags.SETTINGS_NOTIF_BLOCKED), verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             "Notifications are blocked for this app.",
                             style = MaterialTheme.typography.bodySmall,
@@ -143,7 +143,7 @@ fun SettingsScreen(
                     }
                 }
                 if (BuildConfig.DEBUG) {
-                    TextButton(onClick = onRunReminders, modifier = Modifier.testTag(TestTags.SETTINGS_RUN_REMINDERS)) {
+                    TextButton(onClick = onRunReminders, modifier = Modifier.vmTag(TestTags.SETTINGS_RUN_REMINDERS)) {
                         Text("Run reminder check now")
                     }
                 }
@@ -161,7 +161,7 @@ fun SettingsScreen(
                     TextButton(
                         onClick = onLoadSampleData,
                         enabled = !state.isLoadingSample,
-                        modifier = Modifier.testTag(TestTags.SETTINGS_SAMPLE_DATA),
+                        modifier = Modifier.vmTag(TestTags.SETTINGS_SAMPLE_DATA),
                     ) { Text(if (state.isLoadingSample) "Loading…" else "Load sample data") }
                 }
             }
@@ -178,7 +178,7 @@ fun SettingsScreen(
             OutlinedButton(
                 onClick = { confirmSignOut = true },
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                modifier = Modifier.fillMaxWidth().height(48.dp).testTag(TestTags.SETTINGS_SIGN_OUT),
+                modifier = Modifier.fillMaxWidth().height(48.dp).vmTag(TestTags.SETTINGS_SIGN_OUT),
             ) { Text("Sign out") }
             Spacer(Modifier.height(24.dp))
         }

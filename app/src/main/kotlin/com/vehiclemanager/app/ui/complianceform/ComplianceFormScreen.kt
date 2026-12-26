@@ -1,5 +1,6 @@
 package com.vehiclemanager.app.ui.complianceform
 
+import com.vehiclemanager.app.ui.components.vmTag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.AssistChip
@@ -9,7 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
@@ -61,8 +61,8 @@ fun ComplianceFormRoute(onBack: () -> Unit, vm: ComplianceFormViewModel = hiltVi
         DateField(state.validUntil, vm::onValidUntil, "Valid until", TestTags.CF_VALID_UNTIL, error = state.errors[Field.VALID_UNTIL], enabled = editable)
         if (editable) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                AssistChip(onClick = { vm.plusMonths(6) }, label = { Text("+6 months") }, modifier = Modifier.testTag(TestTags.CF_PLUS_6M))
-                AssistChip(onClick = { vm.plusMonths(12) }, label = { Text("+1 year") }, modifier = Modifier.testTag(TestTags.CF_PLUS_1Y))
+                AssistChip(onClick = { vm.plusMonths(6) }, label = { Text("+6 months") }, modifier = Modifier.vmTag(TestTags.CF_PLUS_6M))
+                AssistChip(onClick = { vm.plusMonths(12) }, label = { Text("+1 year") }, modifier = Modifier.vmTag(TestTags.CF_PLUS_1Y))
             }
         }
         VmTextField(state.notes, vm::onNotes, "Notes (optional)", error = state.errors[Field.NOTES], singleLine = false, minLines = 3,

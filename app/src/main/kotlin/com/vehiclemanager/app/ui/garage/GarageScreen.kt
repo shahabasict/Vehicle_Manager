@@ -1,5 +1,6 @@
 package com.vehiclemanager.app.ui.garage
 
+import com.vehiclemanager.app.ui.components.vmTag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -44,7 +45,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -103,10 +103,10 @@ fun GarageScreen(
     Scaffold(
         topBar = {
             VmTopBar("Garage") {
-                IconButton(onClick = onOpenSpend, modifier = Modifier.testTag(TestTags.GARAGE_SPEND)) {
+                IconButton(onClick = onOpenSpend, modifier = Modifier.vmTag(TestTags.GARAGE_SPEND)) {
                     Icon(Icons.Outlined.BarChart, contentDescription = "Spending")
                 }
-                IconButton(onClick = onOpenSettings, modifier = Modifier.testTag(TestTags.GARAGE_SETTINGS)) {
+                IconButton(onClick = onOpenSettings, modifier = Modifier.vmTag(TestTags.GARAGE_SETTINGS)) {
                     Icon(Icons.Outlined.Settings, contentDescription = "Settings")
                 }
             }
@@ -119,7 +119,7 @@ fun GarageScreen(
                     text = { Text("Add") },
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.navigationBarsPadding().testTag(TestTags.GARAGE_FAB),
+                    modifier = Modifier.navigationBarsPadding().vmTag(TestTags.GARAGE_FAB),
                 )
             }
         },
@@ -136,7 +136,7 @@ fun GarageScreen(
                             icon = Icons.Outlined.DirectionsCar,
                             title = "Your garage is empty",
                             message = "Add your first vehicle, or join a family member's vehicle with an invite code.",
-                            modifier = Modifier.testTag(TestTags.GARAGE_EMPTY),
+                            modifier = Modifier.vmTag(TestTags.GARAGE_EMPTY),
                             primary = StateAction("Add vehicle", TestTags.GARAGE_EMPTY_ADD, onAddVehicle),
                             secondary = StateAction("Join with code", TestTags.GARAGE_EMPTY_JOIN, onJoin),
                         )
@@ -167,13 +167,13 @@ fun GarageScreen(
 private fun GarageContent(state: GarageUiState.Content, onOpenVehicle: (String, Int) -> Unit, onFilter: (GarageFilter) -> Unit) {
     var showAllAttention by rememberSaveable { mutableStateOf(false) }
     LazyColumn(
-        Modifier.fillMaxSize().testTag(TestTags.GARAGE_LIST),
+        Modifier.fillMaxSize().vmTag(TestTags.GARAGE_LIST),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 96.dp),
     ) {
         if (state.attention.isNotEmpty() && state.filter == GarageFilter.ACTIVE) {
             item { SectionHeader("Needs attention", Modifier.padding(top = 0.dp), trailing = "${state.attention.size}") }
             item {
-                VmCard(Modifier.testTag(TestTags.GARAGE_ATTENTION), contentPadding = 0.dp) {
+                VmCard(Modifier.vmTag(TestTags.GARAGE_ATTENTION), contentPadding = 0.dp) {
                     val shown = if (showAllAttention) state.attention else state.attention.take(3)
                     shown.forEachIndexed { i, item ->
                         if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -218,7 +218,7 @@ private fun FilterOption(label: String, selected: Boolean, tag: String, onClick:
             selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
             selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
         ),
-        modifier = Modifier.testTag(tag),
+        modifier = Modifier.vmTag(tag),
     )
 }
 
@@ -241,7 +241,7 @@ private fun AttentionRow(item: AttentionItem, onClick: () -> Unit) {
 @Composable
 fun VehicleCard(card: VehicleCardData, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val v = card.vehicle
-    VmCard(modifier.testTag(TestTags.vehicleCard(v.regNumber)), onClick = onClick) {
+    VmCard(modifier.vmTag(TestTags.vehicleCard(v.regNumber)), onClick = onClick) {
         Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Box(
                 Modifier.size(44.dp).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainerHigh),
@@ -286,7 +286,7 @@ fun VehicleCard(card: VehicleCardData, modifier: Modifier = Modifier, onClick: (
 @Composable
 private fun SheetRow(icon: ImageVector, title: String, subtitle: String, tag: String, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 24.dp, vertical = 14.dp).testTag(tag),
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 24.dp, vertical = 14.dp).vmTag(tag),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {

@@ -1,5 +1,6 @@
 package com.vehiclemanager.app.ui.signin
 
+import com.vehiclemanager.app.ui.components.vmTag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,7 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -91,7 +91,7 @@ fun SignInScreen(state: SignInUiState, onGoogle: () -> Unit, onTestUser: (String
             onClick = onGoogle,
             enabled = !state.isLoading,
             shape = MaterialTheme.shapes.medium,
-            modifier = Modifier.fillMaxWidth().height(52.dp).testTag(TestTags.SIGNIN_GOOGLE),
+            modifier = Modifier.fillMaxWidth().height(52.dp).vmTag(TestTags.SIGNIN_GOOGLE),
         ) {
             if (state.isLoading) {
                 CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
@@ -101,15 +101,15 @@ fun SignInScreen(state: SignInUiState, onGoogle: () -> Unit, onTestUser: (String
         }
         state.error?.let {
             Spacer(Modifier.height(12.dp))
-            Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag(TestTags.SIGNIN_ERROR))
+            Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error, modifier = Modifier.vmTag(TestTags.SIGNIN_ERROR))
         }
         if (state.showTestUsers) {
             Spacer(Modifier.height(20.dp))
             Text("Emulator test users", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedButton(onClick = { onTestUser("a") }, enabled = !state.isLoading, modifier = Modifier.weight(1f).testTag(TestTags.SIGNIN_TEST_A)) { Text("Test user A") }
-                OutlinedButton(onClick = { onTestUser("b") }, enabled = !state.isLoading, modifier = Modifier.weight(1f).testTag(TestTags.SIGNIN_TEST_B)) { Text("Test user B") }
+                OutlinedButton(onClick = { onTestUser("a") }, enabled = !state.isLoading, modifier = Modifier.weight(1f).vmTag(TestTags.SIGNIN_TEST_A)) { Text("Test user A") }
+                OutlinedButton(onClick = { onTestUser("b") }, enabled = !state.isLoading, modifier = Modifier.weight(1f).vmTag(TestTags.SIGNIN_TEST_B)) { Text("Test user B") }
             }
         }
         Spacer(Modifier.height(16.dp))

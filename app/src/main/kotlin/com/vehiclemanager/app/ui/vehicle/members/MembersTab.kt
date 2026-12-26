@@ -1,5 +1,6 @@
 package com.vehiclemanager.app.ui.vehicle.members
 
+import com.vehiclemanager.app.ui.components.vmTag
 import com.vehiclemanager.app.navigation.RouteArgs
 import com.vehiclemanager.app.navigation.optionalArg
 import com.vehiclemanager.app.navigation.requireArg
@@ -42,7 +43,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -161,7 +161,7 @@ fun MembersTab(onLeave: () -> Unit, vm: MembersViewModel = hiltViewModel()) {
                     fontSize = 28.sp,
                     letterSpacing = 6.sp,
                     color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(vertical = 4.dp).testTag(TestTags.MEMBERS_INVITE_CODE),
+                    modifier = Modifier.padding(vertical = 4.dp).vmTag(TestTags.MEMBERS_INVITE_CODE),
                 )
                 Text(
                     "Family members enter this code in Add → Join with a code. They join as contributors.",
@@ -170,13 +170,13 @@ fun MembersTab(onLeave: () -> Unit, vm: MembersViewModel = hiltViewModel()) {
                 )
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    FilledTonalButton(onClick = { copy(context, code); vm.onCopied() }, modifier = Modifier.testTag(TestTags.MEMBERS_COPY)) {
+                    FilledTonalButton(onClick = { copy(context, code); vm.onCopied() }, modifier = Modifier.vmTag(TestTags.MEMBERS_COPY)) {
                         Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp)); Spacer(Modifier.size(6.dp)); Text("Copy")
                     }
-                    FilledTonalButton(onClick = { share(context, vehicle, code) }, modifier = Modifier.testTag(TestTags.MEMBERS_SHARE)) {
+                    FilledTonalButton(onClick = { share(context, vehicle, code) }, modifier = Modifier.vmTag(TestTags.MEMBERS_SHARE)) {
                         Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(18.dp)); Spacer(Modifier.size(6.dp)); Text("Share")
                     }
-                    TextButton(onClick = { confirmRegenerate = true }, enabled = !state.isBusy, modifier = Modifier.testTag(TestTags.MEMBERS_REGENERATE)) {
+                    TextButton(onClick = { confirmRegenerate = true }, enabled = !state.isBusy, modifier = Modifier.vmTag(TestTags.MEMBERS_REGENERATE)) {
                         Text("New code")
                     }
                 }
@@ -208,7 +208,7 @@ fun MembersTab(onLeave: () -> Unit, vm: MembersViewModel = hiltViewModel()) {
         OutlinedButton(
             onClick = onLeave,
             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-            modifier = Modifier.fillMaxWidth().height(48.dp).testTag(TestTags.MEMBERS_LEAVE),
+            modifier = Modifier.fillMaxWidth().height(48.dp).vmTag(TestTags.MEMBERS_LEAVE),
         ) { Text("Leave vehicle") }
         Spacer(Modifier.height(32.dp))
     }
@@ -239,7 +239,7 @@ fun MembersTab(onLeave: () -> Unit, vm: MembersViewModel = hiltViewModel()) {
 private fun MemberRow(member: Member, isMe: Boolean, canManage: Boolean, onRole: (Role) -> Unit, onRemove: () -> Unit) {
     var menu by rememberSaveable { mutableStateOf(false) }
     Row(
-        Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 10.dp, bottom = 10.dp).testTag(TestTags.memberRow(member.name)),
+        Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 10.dp, bottom = 10.dp).vmTag(TestTags.memberRow(member.name)),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -248,7 +248,7 @@ private fun MemberRow(member: Member, isMe: Boolean, canManage: Boolean, onRole:
         Pill(member.role.label(), member.role.color())
         if (canManage) {
             Box {
-                IconButton(onClick = { menu = true }, modifier = Modifier.testTag(TestTags.memberMenu(member.name))) {
+                IconButton(onClick = { menu = true }, modifier = Modifier.vmTag(TestTags.memberMenu(member.name))) {
                     Icon(Icons.Filled.MoreVert, contentDescription = "Manage ${member.name}")
                 }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -257,12 +257,12 @@ private fun MemberRow(member: Member, isMe: Boolean, canManage: Boolean, onRole:
                         Triple(Role.CONTRIBUTOR, "Make contributor", TestTags.MEMBERS_MAKE_CONTRIBUTOR),
                         Triple(Role.VIEWER, "Make viewer", TestTags.MEMBERS_MAKE_VIEWER),
                     ).filter { it.first != member.role }.forEach { (role, label, tag) ->
-                        DropdownMenuItem(text = { Text(label) }, onClick = { menu = false; onRole(role) }, modifier = Modifier.testTag(tag))
+                        DropdownMenuItem(text = { Text(label) }, onClick = { menu = false; onRole(role) }, modifier = Modifier.vmTag(tag))
                     }
                     DropdownMenuItem(
                         text = { Text("Remove from vehicle", color = MaterialTheme.colorScheme.error) },
                         onClick = { menu = false; onRemove() },
-                        modifier = Modifier.testTag(TestTags.MEMBERS_REMOVE),
+                        modifier = Modifier.vmTag(TestTags.MEMBERS_REMOVE),
                     )
                 }
             }

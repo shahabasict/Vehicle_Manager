@@ -1,5 +1,6 @@
 package com.vehiclemanager.app.ui.vehicle.spend
 
+import com.vehiclemanager.app.ui.components.vmTag
 import com.vehiclemanager.app.navigation.RouteArgs
 import com.vehiclemanager.app.navigation.optionalArg
 import com.vehiclemanager.app.navigation.requireArg
@@ -13,7 +14,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.SavedStateHandle
@@ -88,12 +88,12 @@ fun SpendTab(vm: SpendViewModel = hiltViewModel()) {
         YearSelector(state.year, state.years, vm::setYear)
         TotalCard("Spent in ${state.year}", summary.totalPaise, "${summary.entryCount} entries", TestTags.SPEND_TOTAL)
         SectionHeader("By category")
-        VmCard(Modifier.testTag(TestTags.SPEND_BY_CATEGORY)) {
+        VmCard(Modifier.vmTag(TestTags.SPEND_BY_CATEGORY)) {
             val max = summary.byCategory.values.maxOrNull()?.takeIf { it > 0 } ?: 1L
             summary.byCategory.forEach { (c, amount) -> BarRow(c.icon(), c.label(), null, amount, amount.toFloat() / max) }
         }
         SectionHeader("By month")
-        VmCard(Modifier.testTag(TestTags.SPEND_BY_MONTH)) {
+        VmCard(Modifier.vmTag(TestTags.SPEND_BY_MONTH)) {
             MonthBars(summary.byMonth, state.selectedMonth, state.currentMonth, vm::selectMonth)
         }
         Spacer(Modifier.height(32.dp))

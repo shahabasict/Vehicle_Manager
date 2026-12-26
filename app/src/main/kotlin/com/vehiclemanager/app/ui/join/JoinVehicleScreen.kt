@@ -1,5 +1,6 @@
 package com.vehiclemanager.app.ui.join
 
+import com.vehiclemanager.app.ui.components.vmTag
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,7 +17,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -31,7 +31,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.vehiclemanager.app.ui.TestTags
-import com.vehiclemanager.app.ui.components.LocalIsOnline
 import com.vehiclemanager.app.ui.components.OfflineBanner
 import com.vehiclemanager.app.ui.components.VmTextField
 import com.vehiclemanager.app.ui.components.VmTopBar
@@ -89,7 +88,6 @@ class JoinVehicleViewModel @Inject constructor(private val join: JoinVehicleUseC
 fun JoinVehicleRoute(onBack: () -> Unit, onJoined: (String) -> Unit, vm: JoinVehicleViewModel = hiltViewModel()) {
     val state by vm.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.effects.collect { if (it is JoinEffect.Joined) onJoined(it.vehicleId) } }
-    val online = LocalIsOnline.current
     Scaffold(topBar = { VmTopBar("Join a vehicle", onBack = onBack) }, containerColor = MaterialTheme.colorScheme.background) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             OfflineBanner()
@@ -113,13 +111,13 @@ fun JoinVehicleRoute(onBack: () -> Unit, onJoined: (String) -> Unit, vm: JoinVeh
                         letterSpacing = 8.sp, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurface),
                     tag = TestTags.JOIN_CODE,
                 )
-                if (state.error != null) Spacer(Modifier.height(0.dp).testTag(TestTags.JOIN_ERROR))
+                if (state.error != null) Spacer(Modifier.height(0.dp).vmTag(TestTags.JOIN_ERROR))
                 Spacer(Modifier.height(16.dp))
                 Button(
                     onClick = vm::join,
-                    enabled = state.canSubmit && online,
+                    enabled = state.canSubmit,
                     shape = MaterialTheme.shapes.medium,
-                    modifier = Modifier.fillMaxWidth().height(52.dp).testTag(TestTags.JOIN_SUBMIT),
+                    modifier = Modifier.fillMaxWidth().height(52.dp).vmTag(TestTags.JOIN_SUBMIT),
                 ) {
                     if (state.isJoining) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp) else Text("Join")
                 }

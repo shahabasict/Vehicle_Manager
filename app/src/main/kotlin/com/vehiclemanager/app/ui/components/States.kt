@@ -25,6 +25,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
@@ -88,4 +90,12 @@ fun ErrorState(message: String, onRetry: () -> Unit, modifier: Modifier = Modifi
     )
 }
 
-fun Modifier.tagged(tag: String?): Modifier = if (tag != null) this.testTag(tag) else this
+fun Modifier.tagged(tag: String?): Modifier = if (tag != null) this.vmTag(tag) else this
+
+/**
+ * testTag that is also exposed as an Android resource-id. Bottom sheets, dialogs and menus are separate windows,
+ * so the root's testTagsAsResourceId doesn't reach them; setting it on each tagged node does.
+ */
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+fun Modifier.vmTag(tag: String): Modifier =
+    this.semantics { testTagsAsResourceId = true }.testTag(tag)

@@ -1,5 +1,6 @@
 package com.vehiclemanager.app.ui.vehicle.logs
 
+import com.vehiclemanager.app.ui.components.vmTag
 import com.vehiclemanager.app.navigation.RouteArgs
 import com.vehiclemanager.app.navigation.optionalArg
 import com.vehiclemanager.app.navigation.requireArg
@@ -27,7 +28,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -102,7 +102,7 @@ fun LogsTab(onAdd: () -> Unit, onOpen: (String) -> Unit, vm: LogsViewModel = hil
             icon = Icons.AutoMirrored.Outlined.ReceiptLong,
             title = "No logs yet",
             message = "Add services, washes and other upkeep as you pay for them.",
-            modifier = Modifier.testTag(TestTags.LOGS_EMPTY),
+            modifier = Modifier.vmTag(TestTags.LOGS_EMPTY),
             primary = if (state.canAdd) StateAction("Add log", onClick = onAdd) else null,
         )
         return
@@ -121,7 +121,7 @@ fun LogsTab(onAdd: () -> Unit, onOpen: (String) -> Unit, vm: LogsViewModel = hil
                         selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                         selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
                     ),
-                    modifier = Modifier.testTag(TestTags.logsFilter(c)),
+                    modifier = Modifier.vmTag(TestTags.logsFilter(c)),
                 )
             }
         }
@@ -130,7 +130,7 @@ fun LogsTab(onAdd: () -> Unit, onOpen: (String) -> Unit, vm: LogsViewModel = hil
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp))
         }
         LazyColumn(
-            Modifier.fillMaxSize().testTag(TestTags.LOGS_LIST),
+            Modifier.fillMaxSize().vmTag(TestTags.LOGS_LIST),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 96.dp),
         ) {
             state.groups.forEach { group ->
@@ -160,7 +160,7 @@ fun LogsTab(onAdd: () -> Unit, onOpen: (String) -> Unit, vm: LogsViewModel = hil
 @Composable
 private fun LogRow(log: LogEntry, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp).testTag(TestTags.logRow(log.title)),
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp).vmTag(TestTags.logRow(log.title)),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.Top,
     ) {

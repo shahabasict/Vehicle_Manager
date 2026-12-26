@@ -35,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -128,7 +127,7 @@ fun DateField(
             enabled = enabled,
             trailingIcon = { Icon(Icons.Outlined.CalendarMonth, contentDescription = null) },
         )
-        if (enabled) Box(Modifier.matchParentSize().testTag(tag).clickable { open = true })
+        if (enabled) Box(Modifier.matchParentSize().vmTag(tag).clickable { open = true })
     }
     if (open) {
         val todayMillis = LocalDate.now().toUtcMillis()
@@ -144,7 +143,7 @@ fun DateField(
             confirmButton = {
                 TextButton(
                     onClick = { state.selectedDateMillis?.let { onChange(it.toLocalDateUtc()) }; open = false },
-                    modifier = Modifier.testTag(TestTags.DATE_OK),
+                    modifier = Modifier.vmTag(TestTags.DATE_OK),
                 ) { Text("OK") }
             },
             dismissButton = { TextButton(onClick = { open = false }) { Text("Cancel") } },
@@ -179,7 +178,7 @@ fun <T> SegmentedPicker(
                     activeBorderColor = MaterialTheme.colorScheme.outline,
                     inactiveBorderColor = MaterialTheme.colorScheme.outline,
                 ),
-                modifier = Modifier.testTag(tagFor(option)),
+                modifier = Modifier.vmTag(tagFor(option)),
                 label = { Text(label(option), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             )
         }
@@ -212,7 +211,7 @@ fun <T> ChipPicker(
                     selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
                     selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
                 ),
-                modifier = Modifier.testTag(tagFor(option)),
+                modifier = Modifier.vmTag(tagFor(option)),
             )
         }
     }

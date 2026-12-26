@@ -1,5 +1,6 @@
 package com.vehiclemanager.app.ui.common
 
+import com.vehiclemanager.app.ui.components.vmTag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,7 +31,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.vehiclemanager.app.ui.components.ConfirmDialog
 import com.vehiclemanager.app.ui.components.LoadingState
@@ -62,7 +62,7 @@ fun FormScaffold(
                             DropdownMenuItem(
                                 text = { Text("Delete", color = MaterialTheme.colorScheme.error) },
                                 onClick = { menu = false; confirm = true },
-                                modifier = Modifier.testTag(delete.tag),
+                                modifier = Modifier.vmTag(delete.tag),
                             )
                         }
                     }
@@ -84,7 +84,7 @@ fun FormScaffold(
                     onClick = onSave,
                     enabled = !isSaving,
                     shape = MaterialTheme.shapes.medium,
-                    modifier = Modifier.fillMaxWidth().padding(16.dp).height(52.dp).testTag(saveTag),
+                    modifier = Modifier.fillMaxWidth().padding(16.dp).height(52.dp).vmTag(saveTag),
                 ) {
                     if (isSaving) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp) else Text("Save")
                 }

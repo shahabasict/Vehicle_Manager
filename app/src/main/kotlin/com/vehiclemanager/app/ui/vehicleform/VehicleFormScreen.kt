@@ -1,5 +1,6 @@
 package com.vehiclemanager.app.ui.vehicleform
 
+import com.vehiclemanager.app.ui.components.vmTag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,7 +21,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -89,7 +89,7 @@ fun VehicleFormScreen(
                 onClick = onSave,
                 enabled = !state.isSaving,
                 shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.fillMaxWidth().padding(16.dp).height(52.dp).testTag(TestTags.VF_SAVE),
+                modifier = Modifier.fillMaxWidth().padding(16.dp).height(52.dp).vmTag(TestTags.VF_SAVE),
             ) {
                 if (state.isSaving) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp) else Text("Save")
             }

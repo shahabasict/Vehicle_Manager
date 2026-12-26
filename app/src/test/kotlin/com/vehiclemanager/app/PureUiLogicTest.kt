@@ -20,6 +20,8 @@ class UiFormatTest {
 
     @Test fun relativeExpiry() {
         assertEquals("Expires in 78 days", UiFormat.relativeExpiry(78))
+        assertEquals("Expires in 6 months", UiFormat.relativeExpiry(200))
+        assertEquals("Expires in 12 years", UiFormat.relativeExpiry(4383))
         assertEquals("Expires tomorrow", UiFormat.relativeExpiry(1))
         assertEquals("Expires today", UiFormat.relativeExpiry(0))
         assertEquals("Expired yesterday", UiFormat.relativeExpiry(-1))
@@ -27,7 +29,8 @@ class UiFormatTest {
     }
 
     @Test fun initials() {
-        assertEquals("TU", UiFormat.initials("Test User A"))
+        assertEquals("TA", UiFormat.initials("Test User A"))
+        assertEquals("R", UiFormat.initials("Ravi"))
         assertEquals("?", UiFormat.initials(" "))
     }
 

@@ -1,6 +1,5 @@
 package com.vehiclemanager.app.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
@@ -10,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -60,12 +60,12 @@ fun AppRoot(openVehicleId: StateFlow<String?>, onVehicleOpened: () -> Unit, vm: 
         }
     }
     CompositionLocalProvider(LocalIsOnline provides online) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background)
-                .semantics { testTagsAsResourceId = true },
-        ) {
+        // Surface (not a plain Box) so text everywhere defaults to onBackground instead of black.
+        Surface(
+            Modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
+            color = MaterialTheme.colorScheme.background,
+            contentColor = MaterialTheme.colorScheme.onBackground,
+        ) { Box(Modifier.fillMaxSize()) {
             val current = user
             if (current == null) {
                 SignInRoute()
@@ -89,6 +89,6 @@ fun AppRoot(openVehicleId: StateFlow<String?>, onVehicleOpened: () -> Unit, vm: 
                     contentColor = MaterialTheme.colorScheme.onSurface,
                 )
             }
-        }
+        } }
     }
 }

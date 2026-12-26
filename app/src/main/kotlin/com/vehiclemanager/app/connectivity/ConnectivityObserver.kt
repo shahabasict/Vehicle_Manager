@@ -36,7 +36,10 @@ class ConnectivityObserver @Inject constructor(
         awaitClose { manager.unregisterNetworkCallback(callback) }
     }.distinctUntilChanged().stateIn(scope, SharingStarted.Eagerly, currentlyOnline())
 
+    /**
+     * Only INTERNET, not VALIDATED: Android's validation check fails behind some corporate proxies and captive
+     * portals even when Firebase works, which would show a false "offline" banner.
+     */
     private fun NetworkCapabilities?.hasInternet(): Boolean =
-        this != null && hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
-            hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        this != null && hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
 }

@@ -1,5 +1,6 @@
 package com.vehiclemanager.app.ui.vehicle.documents
 
+import com.vehiclemanager.app.ui.components.vmTag
 import com.vehiclemanager.app.navigation.RouteArgs
 import com.vehiclemanager.app.navigation.optionalArg
 import com.vehiclemanager.app.navigation.requireArg
@@ -25,7 +26,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.withStyle
@@ -120,7 +120,7 @@ private fun DocumentCard(item: DocStatusItem, canAdd: Boolean, onAdd: (DocType) 
     var showHistory by rememberSaveable(item.docType) { mutableStateOf(false) }
     val current = item.current
     val color = item.status.statusColor()
-    VmCard(Modifier.testTag(TestTags.docCard(item.docType)), onClick = current?.let { { onOpen(it.id) } }) {
+    VmCard(Modifier.vmTag(TestTags.docCard(item.docType)), onClick = current?.let { { onOpen(it.id) } }) {
         Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             IconBadge(item.docType.icon(), color)
             Column(Modifier.weight(1f)) {
@@ -149,12 +149,12 @@ private fun DocumentCard(item: DocStatusItem, canAdd: Boolean, onAdd: (DocType) 
                 }
                 Row(Modifier.padding(top = 4.dp)) {
                     if (canAdd) {
-                        TextButton(onClick = { onAdd(item.docType) }, modifier = Modifier.testTag(TestTags.docAction(item.docType))) {
+                        TextButton(onClick = { onAdd(item.docType) }, modifier = Modifier.vmTag(TestTags.docAction(item.docType))) {
                             Text(if (current == null) "Add" else "Renew")
                         }
                     }
                     if (item.history.isNotEmpty()) {
-                        TextButton(onClick = { showHistory = !showHistory }, modifier = Modifier.testTag(TestTags.docHistory(item.docType))) {
+                        TextButton(onClick = { showHistory = !showHistory }, modifier = Modifier.vmTag(TestTags.docHistory(item.docType))) {
                             Text(if (showHistory) "Hide history" else "History (${item.history.size})")
                         }
                     }

@@ -1,5 +1,6 @@
 package com.vehiclemanager.app.ui.spend
 
+import com.vehiclemanager.app.ui.components.vmTag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -42,20 +42,20 @@ fun YearSelector(year: Int, years: List<Int>, onChange: (Int) -> Unit, modifier:
         IconButton(
             onClick = { years.getOrNull(index + 1)?.let(onChange) },
             enabled = index in 0 until years.lastIndex,
-            modifier = Modifier.testTag(TestTags.SPEND_YEAR_PREV),
+            modifier = Modifier.vmTag(TestTags.SPEND_YEAR_PREV),
         ) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Previous year") }
-        Text("$year", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 16.dp).testTag(TestTags.SPEND_YEAR))
+        Text("$year", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 16.dp).vmTag(TestTags.SPEND_YEAR))
         IconButton(
             onClick = { years.getOrNull(index - 1)?.let(onChange) },
             enabled = index > 0,
-            modifier = Modifier.testTag(TestTags.SPEND_YEAR_NEXT),
+            modifier = Modifier.vmTag(TestTags.SPEND_YEAR_NEXT),
         ) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Next year") }
     }
 }
 
 @Composable
 fun TotalCard(label: String, totalPaise: Long, sub: String, tag: String) {
-    VmCard(Modifier.testTag(tag)) {
+    VmCard(Modifier.vmTag(tag)) {
         Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(Money.format(totalPaise), style = MaterialTheme.typography.displaySmall.merge(NumberStyle))
         Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

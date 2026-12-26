@@ -15,6 +15,8 @@ object UiFormat {
     fun monthYear(m: YearMonth): String = m.format(monthYearFormat)
 
     fun relativeExpiry(daysLeft: Long): String = when {
+        daysLeft >= 730 -> "Expires in ${daysLeft / 365} years"
+        daysLeft > 90 -> "Expires in ${daysLeft / 30} months"
         daysLeft > 1 -> "Expires in $daysLeft days"
         daysLeft == 1L -> "Expires tomorrow"
         daysLeft == 0L -> "Expires today"
@@ -22,6 +24,13 @@ object UiFormat {
         else -> "Expired ${-daysLeft} days ago"
     }
 
-    fun initials(name: String): String =
-        name.split(' ', '.', '_').filter { it.isNotBlank() }.take(2).joinToString("") { it.first().uppercase() }.ifEmpty { "?" }
+    /** First letters of the first and last words: "Test User A" → "TA". */
+    fun initials(name: String): String {
+        val words = name.split(' ', '.', '_').filter { it.isNotBlank() }
+        return when {
+            words.isEmpty() -> "?"
+            words.size == 1 -> words[0].first().uppercase()
+            else -> "${words.first().first()}${words.last().first()}".uppercase()
+        }
+    }
 }

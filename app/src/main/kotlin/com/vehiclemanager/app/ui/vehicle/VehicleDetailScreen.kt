@@ -1,5 +1,6 @@
 package com.vehiclemanager.app.ui.vehicle
 
+import com.vehiclemanager.app.ui.components.vmTag
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,7 +23,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
@@ -35,7 +36,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -84,23 +84,23 @@ fun VehicleDetailRoute(
             VmTopBar(vehicle?.name ?: "", onBack = onBack, titleTag = TestTags.VD_TITLE) {
                 if (vehicle != null) {
                     if (state.canEdit) {
-                        IconButton(onClick = { onEdit(vm.vehicleId) }, modifier = Modifier.testTag(TestTags.VD_EDIT)) {
+                        IconButton(onClick = { onEdit(vm.vehicleId) }, modifier = Modifier.vmTag(TestTags.VD_EDIT)) {
                             Icon(Icons.Outlined.Edit, contentDescription = "Edit vehicle")
                         }
                     }
-                    IconButton(onClick = { menuOpen = true }, modifier = Modifier.testTag(TestTags.VD_MENU)) {
+                    IconButton(onClick = { menuOpen = true }, modifier = Modifier.vmTag(TestTags.VD_MENU)) {
                         Icon(Icons.Filled.MoreVert, contentDescription = "More options")
                     }
                     DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                         if (state.canEdit) {
                             DropdownMenuItem(text = { Text("Change status") }, onClick = { menuOpen = false; statusSheet = true },
-                                modifier = Modifier.testTag(TestTags.VD_MENU_STATUS))
+                                modifier = Modifier.vmTag(TestTags.VD_MENU_STATUS))
                         }
                         DropdownMenuItem(text = { Text("Leave vehicle") }, onClick = { menuOpen = false; confirmLeave = true },
-                            modifier = Modifier.testTag(TestTags.VD_MENU_LEAVE))
+                            modifier = Modifier.vmTag(TestTags.VD_MENU_LEAVE))
                         if (state.canDelete) {
                             DropdownMenuItem(text = { Text("Delete vehicle", color = MaterialTheme.colorScheme.error) },
-                                onClick = { menuOpen = false; confirmDelete = true }, modifier = Modifier.testTag(TestTags.VD_MENU_DELETE))
+                                onClick = { menuOpen = false; confirmDelete = true }, modifier = Modifier.vmTag(TestTags.VD_MENU_DELETE))
                         }
                     }
                 }
@@ -114,7 +114,7 @@ fun VehicleDetailRoute(
                     text = { Text("Add log") },
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.navigationBarsPadding().testTag(TestTags.LOGS_FAB),
+                    modifier = Modifier.navigationBarsPadding().vmTag(TestTags.LOGS_FAB),
                 )
             }
         },
@@ -133,22 +133,22 @@ fun VehicleDetailRoute(
                         .joinToString(" · "),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.testTag(TestTags.VD_ROLE),
+                    modifier = Modifier.vmTag(TestTags.VD_ROLE),
                 )
                 Spacer(Modifier.height(12.dp))
                 VmCard(contentPadding = 14.dp) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("Odometer", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
                         Text(Odometer.format(vehicle.odometerKm), style = MaterialTheme.typography.titleLarge.merge(NumberStyle),
-                            modifier = Modifier.testTag(TestTags.VD_ODOMETER))
+                            modifier = Modifier.vmTag(TestTags.VD_ODOMETER))
                     }
                 }
             }
             Spacer(Modifier.height(8.dp))
-            PrimaryTabRow(selectedTabIndex = state.selectedTab, containerColor = MaterialTheme.colorScheme.background) {
+            PrimaryScrollableTabRow(selectedTabIndex = state.selectedTab, containerColor = MaterialTheme.colorScheme.background, edgePadding = 8.dp) {
                 TABS.forEachIndexed { i, title ->
-                    Tab(selected = state.selectedTab == i, onClick = { vm.selectTab(i) }, text = { Text(title) },
-                        modifier = Modifier.testTag(TestTags.vdTab(i)))
+                    Tab(selected = state.selectedTab == i, onClick = { vm.selectTab(i) }, text = { Text(title, maxLines = 1) },
+                        modifier = Modifier.vmTag(TestTags.vdTab(i)))
                 }
             }
             Column(Modifier.weight(1f)) {
@@ -169,7 +169,7 @@ fun VehicleDetailRoute(
                 VehicleStatus.entries.forEach { s ->
                     Row(
                         Modifier.fillMaxWidth().clickable { statusSheet = false; vm.setStatus(s) }
-                            .padding(horizontal = 16.dp, vertical = 4.dp).testTag(TestTags.statusOption(s)),
+                            .padding(horizontal = 16.dp, vertical = 4.dp).vmTag(TestTags.statusOption(s)),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         RadioButton(selected = vehicle.status == s, onClick = { statusSheet = false; vm.setStatus(s) })
